@@ -1,8 +1,141 @@
-import { Calendar, Check, Plane, Clock, Hotel, Utensils, Award } from "lucide-react";
+"use client";
+
+import { Calendar, Check, Plane, Clock, Hotel, Utensils, Award, Loader2, AlertCircle } from "lucide-react";
 import HotelCard from "@/components/HotelCard";
 import Image from "next/image";
+import { useState, useEffect } from "react";
+import { GOOGLE_SHEET_CSV_URL } from "@/lib/constants";
+
+type Package = {
+    id: string;
+    name: string;
+    duration: string;
+    price: string;
+    flight: string;
+    hotel_makkah: string;
+    hotel_madinah: string;
+    features: string[];
+    image_url: string;
+};
 
 export default function RamadanPage() {
+    const [packages, setPackages] = useState<Package[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
+
+    // Using dynamic CSV data source from Google Sheets if available
+    const DATA_URL = GOOGLE_SHEET_CSV_URL || ("/data/packages.csv?t=" + new Date().getTime());
+
+    useEffect(() => {
+        async function fetchPackages() {
+            try {
+                const response = await fetch(DATA_URL);
+                if (!response.ok) throw new Error("Failed to fetch packages");
+                const text = await response.text();
+                const data = parseCSV(text);
+                setPackages(data);
+            } catch (err) {
+                console.error(err);
+                setError("Unable to load additional packages.");
+            } finally {
+                setLoading(false);
+            }
+        }
+        fetchPackages();
+    }, []);
+
+    const parseCSV = (csvText: string): Package[] => {
+        const lines = csvText.split("\n").map(l => l.trim()).filter(l => l);
+        if (lines.length === 0) return [];
+
+        // Helper to parse a line respecting quotes
+        const parseLine = (text: string) => {
+            const result = [];
+            let start = 0;
+            let inQuotes = false;
+            for (let i = 0; i < text.length; i++) {
+                if (text[i] === '"') {
+                    inQuotes = !inQuotes;
+                } else if (text[i] === ',' && !inQuotes) {
+                    let value = text.substring(start, i).trim();
+                    if (value.startsWith('"') && value.endsWith('"')) {
+                        value = value.substring(1, value.length - 1);
+                    }
+                    // Handle double quotes inside value
+                    value = value.replace(/""/g, '"');
+                    result.push(value);
+                    start = i + 1;
+                }
+            }
+            let lastValue = text.substring(start).trim();
+            if (lastValue.startsWith('"') && lastValue.endsWith('"')) {
+                lastValue = lastValue.substring(1, lastValue.length - 1);
+            }
+            lastValue = lastValue.replace(/""/g, '"');
+            result.push(lastValue);
+            return result;
+        };
+
+        // Find header row (row containing 'id' and 'name')
+        let headerRowIndex = -1;
+        let headers: string[] = [];
+
+        for (let i = 0; i < lines.length; i++) {
+            const row = parseLine(lines[i]);
+            // Check if this row looks like headers
+            if (row.includes('id') && row.includes('name')) {
+                headerRowIndex = i;
+                headers = row;
+                break;
+            }
+        }
+
+        if (headerRowIndex === -1) {
+            console.error("Could not find header row in CSV");
+            return [];
+        }
+
+        // Map column names to indices
+        const colMap: Record<string, number> = {};
+        headers.forEach((h, i) => {
+            if (h) colMap[h.trim()] = i;
+        });
+
+        // Parse data rows
+        return lines.slice(headerRowIndex + 1).map((line) => {
+            const row = parseLine(line);
+
+            // Helper to safely get value or empty string
+            const getVal = (key: string) => {
+                const idx = colMap[key];
+                return (idx !== undefined && row[idx]) ? row[idx] : "";
+            };
+
+            // Skip empty rows that might have been parsed
+            if (row.every(cell => !cell)) return null;
+
+            return {
+                id: getVal('id') || `pkg_${Math.random()}`,
+                name: getVal('name') || "Untitled Package",
+                duration: getVal('duration'),
+                price: getVal('price') || "Contact for Price",
+                flight: getVal('flight'),
+                hotel_makkah: getVal('hotel_makkah'),
+                hotel_madinah: getVal('hotel_madinah'),
+                features: getVal('features') ? getVal('features').split(";").map(f => f.trim()) : [],
+                image_url: (getVal('image_url') && (getVal('image_url').startsWith('/') || getVal('image_url').startsWith('http')))
+                    ? getVal('image_url')
+                    : "/kaaba-hero.png"
+            };
+        }).filter((pkg): pkg is Package => pkg !== null);
+    };
+
+    const openBookingModal = () => {
+        if (typeof window !== "undefined") {
+            window.dispatchEvent(new Event("open-booking-modal"));
+        }
+    };
+
     return (
         <div className="bg-emerald-50/20 min-h-screen pb-24">
             {/* Header */}
@@ -55,7 +188,10 @@ export default function RamadanPage() {
                             <p className="text-emerald-600 font-bold uppercase tracking-widest text-sm mb-2">Package Price</p>
                             <div className="text-5xl font-bold text-emerald-900 mb-2">₹1,60,000<span className="text-2xl align-top">*</span></div>
                             <p className="text-gray-500 text-sm mb-6">per person / all inclusive</p>
-                            <button className="w-full bg-emerald-600 text-white font-bold py-4 rounded-xl hover:bg-emerald-700 transition-colors shadow-lg shadow-emerald-200">
+                            <button
+                                onClick={openBookingModal}
+                                className="w-full bg-emerald-600 text-white font-bold py-4 rounded-xl hover:bg-emerald-700 transition-colors shadow-lg shadow-emerald-200"
+                            >
                                 Reserve Your Seat
                             </button>
                             <p className="text-xs text-center text-gray-400 mt-3">Limited seats available. Terms apply.</p>
@@ -105,7 +241,7 @@ export default function RamadanPage() {
 
                 {/* Included Services */}
                 <h2 className="text-3xl font-bold text-gray-900 mb-8 border-l-4 border-emerald-500 pl-4">All Inclusive Services</h2>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
                     {[
                         { icon: <Briefcase size={24} />, title: "Luggage Kit" }, // Need Briefcase or Bag. Using placeholder icon
                         { icon: <Check size={24} />, title: "Laundry Services" },
@@ -125,6 +261,82 @@ export default function RamadanPage() {
                         </div>
                     ))}
                 </div>
+
+                {/* Other Packages Section */}
+                <h2 className="text-3xl font-bold text-gray-900 mb-8 border-l-4 border-emerald-500 pl-4">More Available Packages</h2>
+                {loading ? (
+                    <div className="min-h-[200px] flex items-center justify-center">
+                        <Loader2 className="animate-spin text-emerald-600" size={32} />
+                    </div>
+                ) : error ? (
+                    <div className="bg-red-50 p-6 rounded-xl text-center text-red-600 flex flex-col items-center gap-2">
+                        <AlertCircle size={32} />
+                        <p>{error}</p>
+                    </div>
+                ) : (
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        {packages.map((pkg) => (
+                            <div key={pkg.id} className="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 group flex flex-col">
+                                <div className="relative h-56 bg-gray-200 overflow-hidden">
+                                    <Image
+                                        src={pkg.image_url}
+                                        alt={pkg.name}
+                                        fill
+                                        className="object-cover group-hover:scale-105 transition-transform duration-700"
+                                    />
+                                    <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-bold text-emerald-800 shadow-sm border border-emerald-100">
+                                        {pkg.price}
+                                    </div>
+                                </div>
+
+                                <div className="p-6 flex flex-col flex-grow">
+                                    <div className="mb-4">
+                                        <div className="text-sm text-emerald-600 font-semibold uppercase tracking-wider mb-1">
+                                            {pkg.duration}
+                                        </div>
+                                        <h3 className="text-2xl font-bold text-gray-900 font-heading leading-tight">{pkg.name}</h3>
+                                    </div>
+
+                                    <div className="space-y-3 mb-6 flex-grow">
+                                        <div className="flex items-center gap-3 text-gray-600 text-sm">
+                                            <Plane size={18} className="text-emerald-500 shrink-0" />
+                                            <span>{pkg.flight}</span>
+                                        </div>
+                                        <div className="flex items-center gap-3 text-gray-600 text-sm">
+                                            <Hotel size={18} className="text-emerald-500 shrink-0" />
+                                            <div>
+                                                <span className="font-semibold">Makkah:</span> {pkg.hotel_makkah}
+                                            </div>
+                                        </div>
+                                        <div className="flex items-center gap-3 text-gray-600 text-sm">
+                                            <Hotel size={18} className="text-emerald-500 shrink-0" />
+                                            <div>
+                                                <span className="font-semibold">Madinah:</span> {pkg.hotel_madinah}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="border-t border-gray-100 pt-4 mb-6">
+                                        <div className="flex flex-wrap gap-2">
+                                            {pkg.features.map((feature, i) => (
+                                                <span key={i} className="bg-emerald-50 text-emerald-700 text-xs px-2.5 py-1 rounded-md font-medium flex items-center gap-1">
+                                                    <Check size={12} /> {feature}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    <button
+                                        onClick={openBookingModal}
+                                        className="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold hover:bg-emerald-700 transition-colors shadow-lg shadow-emerald-200"
+                                    >
+                                        Book This Package
+                                    </button>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                )}
             </div>
         </div>
     );

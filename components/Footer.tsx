@@ -1,8 +1,42 @@
+"use client";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { FaWhatsapp, FaFacebook, FaInstagram } from "react-icons/fa";
+import { useState } from "react";
+import { GOOGLE_SCRIPT_URL } from "@/lib/constants";
 
 export default function Footer() {
+    const [submitting, setSubmitting] = useState(false);
+    const [submitted, setSubmitted] = useState(false);
+
+    const handleFooterSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        setSubmitting(true);
+        const form = e.currentTarget;
+        const formData = new FormData(form);
+        const data = new URLSearchParams();
+        data.append("phone", formData.get("phone") as string);
+        data.append("source", "Footer Callback");
+
+        try {
+            if (GOOGLE_SCRIPT_URL) {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: "POST",
+                    body: data,
+                });
+            } else {
+                await new Promise(resolve => setTimeout(resolve, 1000));
+            }
+            setSubmitted(true);
+            form.reset();
+            setTimeout(() => setSubmitted(false), 3000);
+        } catch (error) {
+            console.error("Footer form error", error);
+        } finally {
+            setSubmitting(false);
+        }
+    };
+
     return (
         <footer className="bg-gray-900 text-white pt-16 pb-8 border-t border-gray-800">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -81,20 +115,28 @@ export default function Footer() {
                         <p className="text-gray-400 mb-4 text-sm">
                             Leave your number and we will call you back shortly.
                         </p>
-                        <form className="space-y-2">
-                            <input
-                                type="tel"
-                                placeholder="Mobile Number"
-                                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-emerald-500 transition-colors"
-                                required
-                            />
-                            <button
-                                type="submit"
-                                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2 rounded-lg transition-colors"
-                            >
-                                Request Call
-                            </button>
-                        </form>
+                        {submitted ? (
+                            <div className="bg-emerald-900/50 p-4 rounded-lg border border-emerald-500/30 text-emerald-400 text-sm text-center">
+                                Request sent! We'll call you soon.
+                            </div>
+                        ) : (
+                            <form className="space-y-2" onSubmit={handleFooterSubmit}>
+                                <input
+                                    type="tel"
+                                    name="phone"
+                                    placeholder="Mobile Number"
+                                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-emerald-500 transition-colors"
+                                    required
+                                />
+                                <button
+                                    type="submit"
+                                    disabled={submitting}
+                                    className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2 rounded-lg transition-colors disabled:opacity-50"
+                                >
+                                    {submitting ? "Sending..." : "Request Call"}
+                                </button>
+                            </form>
+                        )}
                     </div>
                 </div>
 

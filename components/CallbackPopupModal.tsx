@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { X, Phone, Calendar, User, MessageSquare } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { GOOGLE_SCRIPT_URL } from "@/lib/constants";
 
 const TRAVEL_TYPES = ["Umrah", "Hajj", "Ramadan Umrah"];
 const CALL_TIMES = ["Morning (9am - 12pm)", "Afternoon (1pm - 5pm)", "Evening (6pm - 9pm)"];
@@ -11,12 +12,20 @@ export default function CallbackPopupModal() {
     const [isOpen, setIsOpen] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
 
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+
+
+    // Listen for custom trigger event from other components
+    useEffect(() => {
+        const handleOpenEvent = () => setIsOpen(true);
+        window.addEventListener("open-booking-modal", handleOpenEvent);
+        return () => window.removeEventListener("open-booking-modal", handleOpenEvent);
+    }, []);
+
     // Show popup after 5 seconds automatically, or keep it manageable manually
-    // Using a sticky button trigger mostly, but auto-show once is good for conversion
     useEffect(() => {
         const timer = setTimeout(() => {
-            // Check if user has already seen/closed it in this session to avoid annoyance? 
-            // For now, simplicity: just show it.
             const hasSeen = sessionStorage.getItem("hasSeenPopup");
             if (!hasSeen) {
                 setIsOpen(true);
@@ -26,17 +35,42 @@ export default function CallbackPopupModal() {
         return () => clearTimeout(timer);
     }, []);
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        // Simulate API call
-        setTimeout(() => {
+        setIsSubmitting(true);
+
+        const form = e.currentTarget;
+        const formData = new FormData(form);
+        const data = new URLSearchParams();
+
+        // Append all form fields to URLSearchParams
+        formData.forEach((value, key) => {
+            data.append(key, value.toString());
+        });
+
+        try {
+            if (GOOGLE_SCRIPT_URL) {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: "POST",
+                    body: data,
+                });
+            } else {
+                // Simulate delay if no URL set
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                console.log("No GOOGLE_SCRIPT_URL provided. simulation only.");
+            }
+
             setIsSubmitted(true);
-            // Reset form after delay or close?
             setTimeout(() => {
                 setIsOpen(false);
                 setIsSubmitted(false);
             }, 3000);
-        }, 1000);
+        } catch (error) {
+            console.error("Error submitting form", error);
+            alert("Something went wrong. Please try again.");
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (
@@ -83,7 +117,7 @@ export default function CallbackPopupModal() {
                             </div>
 
                             {/* Body */}
-                            <div className="p-6">
+                            <div className="p-4 sm:p-6">
                                 {isSubmitted ? (
                                     <div className="text-center py-10">
                                         <div className="mx-auto w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
@@ -100,6 +134,7 @@ export default function CallbackPopupModal() {
                                                 <User className="absolute left-3 top-3 text-gray-400" size={18} />
                                                 <input
                                                     type="text"
+                                                    name="name"
                                                     required
                                                     placeholder="Your Name"
                                                     className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all"
@@ -113,6 +148,7 @@ export default function CallbackPopupModal() {
                                                 <Phone className="absolute left-3 top-3 text-gray-400" size={18} />
                                                 <input
                                                     type="tel"
+                                                    name="phone"
                                                     required
                                                     placeholder="+91 XXXXX XXXXX"
                                                     className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all"
@@ -123,7 +159,7 @@ export default function CallbackPopupModal() {
                                         <div className="grid grid-cols-2 gap-4">
                                             <div className="space-y-1">
                                                 <label className="text-xs font-semibold text-gray-500 uppercase">Interest</label>
-                                                <select className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none bg-white">
+                                                <select name="interest" className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none bg-white">
                                                     {TRAVEL_TYPES.map(type => (
                                                         <option key={type} value={type}>{type}</option>
                                                     ))}
@@ -131,7 +167,7 @@ export default function CallbackPopupModal() {
                                             </div>
                                             <div className="space-y-1">
                                                 <label className="text-xs font-semibold text-gray-500 uppercase">Preferred Time</label>
-                                                <select className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none bg-white">
+                                                <select name="preferred_time" className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none bg-white">
                                                     {CALL_TIMES.map(time => (
                                                         <option key={time} value={time}>{time.split(' ')[0]}</option>
                                                     ))}
@@ -144,6 +180,7 @@ export default function CallbackPopupModal() {
                                             <div className="relative">
                                                 <MessageSquare className="absolute left-3 top-3 text-gray-400" size={18} />
                                                 <textarea
+                                                    name="message"
                                                     rows={2}
                                                     placeholder="Any specific questions?"
                                                     className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all resize-none"
@@ -153,10 +190,12 @@ export default function CallbackPopupModal() {
 
                                         <button
                                             type="submit"
-                                            className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-lg shadow-emerald-200 transition-all transform active:scale-95"
+                                            disabled={isSubmitting}
+                                            className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-lg shadow-emerald-200 transition-all transform active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed"
                                         >
-                                            Request Call Back
+                                            {isSubmitting ? "Sending..." : "Request Call Back"}
                                         </button>
+
 
                                         <p className="text-xs text-center text-gray-400 mt-2">
                                             We respect your privacy. No spam.

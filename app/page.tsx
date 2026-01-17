@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Plane, Users, HeartHandshake, CheckCircle } from "lucide-react";
@@ -9,17 +11,36 @@ import SpecialOfferBanner from "@/components/SpecialOfferBanner";
 import GallerySection from "@/components/GallerySection";
 
 export default function Home() {
+  const openBookingModal = () => {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event("open-booking-modal"));
+    }
+  };
+
   return (
     <div className="flex flex-col gap-0">
       {/* HERO SECTION */}
-      <section className="relative min-h-[90vh] flex items-center justify-center bg-transparent overflow-hidden pt-10">
-        {/* Background Decorative Elements */}
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-emerald-50/50 to-transparent -z-10 pointer-events-none"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary-50/30 rounded-full blur-3xl -z-10 transform translate-y-1/2 -translate-x-1/2"></div>
+      <section className="relative min-h-[90vh] flex items-center justify-center bg-transparent overflow-hidden pt-24 pb-12 lg:pt-10 lg:pb-0">
+        {/* Mobile Background Image - Visible only on small screens */}
+        <div className="absolute inset-0 z-0 lg:hidden">
+          <Image
+            src="/kaaba-hero.png"
+            alt="Kaaba Background"
+            fill
+            className="object-cover"
+            priority
+          />
+          <div className="absolute inset-0 bg-black/50"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30"></div>
+        </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10 grid lg:grid-cols-2 gap-12 items-center">
-          <div className="text-left space-y-8 animate-fade-in-up">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100/50 border border-emerald-200 text-emerald-800 text-sm font-medium">
+        {/* Background Decorative Elements - Desktop */}
+        <div className="absolute top-0 right-0 w-full lg:w-1/3 h-full bg-gradient-to-b lg:bg-gradient-to-l from-emerald-50/50 to-transparent -z-10 pointer-events-none hidden lg:block"></div>
+        <div className="absolute bottom-0 left-0 w-72 h-72 lg:w-96 lg:h-96 bg-secondary-50/30 rounded-full blur-3xl -z-10 transform translate-y-1/2 -translate-x-1/2"></div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10 grid lg:grid-cols-2 gap-12 lg:gap-12 items-center relative">
+          <div className="text-center lg:text-left space-y-6 lg:space-y-8 animate-fade-in-up order-2 lg:order-1 relative z-10">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white lg:bg-emerald-100/50 lg:border-emerald-200 lg:text-emerald-800 text-xs lg:text-sm font-medium shadow-sm mx-auto lg:mx-0">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -27,55 +48,56 @@ export default function Home() {
               Bookings Open for Ramadan 2026
             </div>
 
-            <div className="space-y-4">
-              <h1 className="text-5xl lg:text-7xl font-bold font-heading text-gray-900 leading-[1.1] tracking-tight">
+            <div className="space-y-3 lg:space-y-4">
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold font-heading text-white lg:text-gray-900 leading-[1.1] tracking-tight">
                 Umrah & Hajj, <br />
-                <span className="text-emerald-600">made peaceful.</span>
+                <span className="text-emerald-400 lg:text-emerald-600">made peaceful.</span>
               </h1>
-              <h2 className="text-3xl lg:text-4xl font-light text-gray-500 font-heading" dir="rtl">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light text-gray-200 lg:text-gray-500 font-heading" dir="rtl">
                 عمرہ اور حج — آسان، پُرسکون اور بااعتماد
               </h2>
             </div>
 
             <div className="space-y-2">
-              <p className="text-xl text-gray-600 max-w-lg leading-relaxed">
+              <p className="text-lg lg:text-xl text-gray-100 lg:text-gray-600 max-w-lg leading-relaxed font-medium lg:font-normal mx-auto lg:mx-0">
                 Trusted khidmat, guided ziyarat, and complete support — so you can focus entirely on your ibadah.
               </p>
-              <p className="text-lg text-gray-500 font-light" dir="rtl">
+              <p className="text-base lg:text-lg text-gray-200 lg:text-gray-500 font-light mx-auto lg:mx-0" dir="rtl">
                 مکمل خدمت، رہنمائی اور سپورٹ — تاکہ آپ عبادت پر مکمل توجہ دے سکیں
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-4 pt-4">
+            <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center lg:justify-start">
               <button
-                // This would trigger the popup ideally, but for now it's a sterile button unless we check context. 
-                // Since the Popup component handles its own trigger, we'll make this just a visual generic button or link to contact.
-                className="bg-emerald-600 text-white px-8 py-4 rounded-full font-semibold hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-200 hover:shadow-emerald-300 flex items-center gap-2"
+                onClick={openBookingModal}
+                className="bg-emerald-600 text-white px-8 py-4 rounded-full font-semibold hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-200 hover:shadow-emerald-300 transform hover:scale-105 active:scale-95 duration-300 flex items-center justify-center gap-2"
               >
                 Start Your Journey <ArrowRight size={18} />
               </button>
               <a
                 href="https://wa.me/919922998701"
-                className="bg-white text-gray-800 px-8 py-4 rounded-full font-semibold border border-gray-200 hover:bg-gray-50 transition-all flex items-center gap-2"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white/90 backdrop-blur-sm text-gray-800 px-8 py-4 rounded-full font-semibold border border-gray-200 hover:bg-white transition-all transform hover:scale-105 hover:shadow-lg active:scale-95 duration-300 flex items-center justify-center gap-2"
               >
                 Chat on WhatsApp
               </a>
             </div>
 
-            <div className="flex flex-wrap gap-6 pt-8 border-t border-gray-100">
-              <div className="flex items-center gap-2 text-sm font-medium text-gray-600">
-                <Plane className="text-emerald-500" size={20} /> Direct Flights
+            <div className="flex flex-wrap gap-4 sm:gap-6 pt-8 border-t border-white/20 lg:border-gray-100 justify-center lg:justify-start">
+              <div className="flex items-center gap-2 text-sm font-medium text-white lg:text-gray-600">
+                <Plane className="text-emerald-400 lg:text-emerald-500" size={18} /> Direct Flights
               </div>
-              <div className="flex items-center gap-2 text-sm font-medium text-gray-600">
-                <FaMosque className="text-emerald-500" size={20} /> Ziyarat Included
+              <div className="flex items-center gap-2 text-sm font-medium text-white lg:text-gray-600">
+                <FaMosque className="text-emerald-400 lg:text-emerald-500" size={18} /> Ziyarat Included
               </div>
-              <div className="flex items-center gap-2 text-sm font-medium text-gray-600">
-                <HeartHandshake className="text-emerald-500" size={20} /> 24/7 Support
+              <div className="flex items-center gap-2 text-sm font-medium text-white lg:text-gray-600">
+                <HeartHandshake className="text-emerald-400 lg:text-emerald-500" size={18} /> 24/7 Support
               </div>
             </div>
           </div>
 
-          <div className="relative h-[600px] w-full hidden lg:block">
+          <div className="relative h-[600px] w-full hidden lg:block lg:order-2">
             {/* Decorative background shape */}
             <div className="absolute -top-4 -right-4 bottom-4 left-4 bg-gradient-to-br from-emerald-100 to-emerald-50 rounded-[3rem] transform rotate-2"></div>
 

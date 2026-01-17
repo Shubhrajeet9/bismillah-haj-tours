@@ -21,6 +21,10 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Bismillah Haj Tours & Travels - Umrah & Hajj Khidmat",
   description: "Trusted Umrah & Hajj services in Pune. Direct flights, premium stay, and complete guidance.",
+  icons: {
+    icon: "/android-chrome-192x192.png",
+
+  },
 };
 
 export default function RootLayout({

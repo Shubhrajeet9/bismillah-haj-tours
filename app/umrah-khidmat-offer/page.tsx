@@ -1,7 +1,15 @@
+"use client";
+
 import { Plane, CalendarCheck, Tag, ArrowRight, Sparkles, Gift } from "lucide-react";
 import HotelCard from "@/components/HotelCard";
 
 export default function OfferPage() {
+    const openBookingModal = () => {
+        if (typeof window !== "undefined") {
+            window.dispatchEvent(new Event("open-booking-modal"));
+        }
+    };
+
     return (
         <div className="bg-white min-h-screen">
             {/* Premium Header Section */}
@@ -121,7 +129,10 @@ export default function OfferPage() {
                 </div>
 
                 <div className="text-center">
-                    <button className="bg-emerald-600 text-white px-10 py-4 rounded-full font-bold text-lg shadow-xl hover:bg-emerald-700 transition-colors">
+                    <button
+                        onClick={openBookingModal}
+                        className="bg-emerald-600 text-white px-10 py-4 rounded-full font-bold text-lg shadow-xl hover:bg-emerald-700 transition-colors"
+                    >
                         Book This Offer Now
                     </button>
                 </div>

@@ -16,8 +16,8 @@ export default function AboutPage() {
                     <div className="relative">
                         <div className="absolute inset-0 bg-emerald-100 rounded-3xl transform rotate-3"></div>
                         <Image
-                            src="https://images.unsplash.com/photo-1596520779836-3a591cb5287e?q=80&w=2072&auto=format&fit=crop"
-                            alt="Team serving in Makkah"
+                            src="/about.jpg"
+                            alt="Dedicated Team at Bismillah Haj Tours"
                             width={600}
                             height={400}
                             className="relative rounded-3xl shadow-xl z-10"
