@@ -1,0 +1,173 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { X, Phone, Calendar, User, MessageSquare } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const TRAVEL_TYPES = ["Umrah", "Hajj", "Ramadan Umrah"];
+const CALL_TIMES = ["Morning (9am - 12pm)", "Afternoon (1pm - 5pm)", "Evening (6pm - 9pm)"];
+
+export default function CallbackPopupModal() {
+    const [isOpen, setIsOpen] = useState(false);
+    const [isSubmitted, setIsSubmitted] = useState(false);
+
+    // Show popup after 5 seconds automatically, or keep it manageable manually
+    // Using a sticky button trigger mostly, but auto-show once is good for conversion
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            // Check if user has already seen/closed it in this session to avoid annoyance? 
+            // For now, simplicity: just show it.
+            const hasSeen = sessionStorage.getItem("hasSeenPopup");
+            if (!hasSeen) {
+                setIsOpen(true);
+                sessionStorage.setItem("hasSeenPopup", "true");
+            }
+        }, 5000);
+        return () => clearTimeout(timer);
+    }, []);
+
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        // Simulate API call
+        setTimeout(() => {
+            setIsSubmitted(true);
+            // Reset form after delay or close?
+            setTimeout(() => {
+                setIsOpen(false);
+                setIsSubmitted(false);
+            }, 3000);
+        }, 1000);
+    };
+
+    return (
+        <>
+            <button
+                onClick={() => setIsOpen(true)}
+                className="fixed bottom-6 left-6 z-40 bg-white border border-emerald-100 text-emerald-700 px-5 py-3 rounded-full shadow-xl font-semibold hover:bg-emerald-50 transition-all flex items-center gap-2 group"
+            >
+                <div className="bg-emerald-100 p-2 rounded-full group-hover:bg-emerald-200 transition-colors">
+                    <Phone size={18} className="animate-pulse" />
+                </div>
+                <span className="hidden sm:inline">Request Call Back</span>
+            </button>
+
+            <AnimatePresence>
+                {isOpen && (
+                    <div className="fixed inset-0 z-[60] flex items-center justify-center px-4">
+                        {/* Backdrop */}
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            onClick={() => setIsOpen(false)}
+                            className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+                        />
+
+                        {/* Modal */}
+                        <motion.div
+                            initial={{ scale: 0.95, opacity: 0, y: 20 }}
+                            animate={{ scale: 1, opacity: 1, y: 0 }}
+                            exit={{ scale: 0.95, opacity: 0, y: 20 }}
+                            className="relative w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden"
+                        >
+                            {/* Header */}
+                            <div className="bg-emerald-600 p-6 text-white text-center relative">
+                                <button
+                                    onClick={() => setIsOpen(false)}
+                                    className="absolute top-4 right-4 text-emerald-100 hover:text-white transition-colors"
+                                >
+                                    <X size={24} />
+                                </button>
+                                <h3 className="text-2xl font-bold font-heading mb-1">Request a Call Back</h3>
+                                <p className="text-emerald-100 text-sm">We'll guide you through your spiritual journey.</p>
+                            </div>
+
+                            {/* Body */}
+                            <div className="p-6">
+                                {isSubmitted ? (
+                                    <div className="text-center py-10">
+                                        <div className="mx-auto w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                                            <span className="text-3xl">✅</span>
+                                        </div>
+                                        <h4 className="text-xl font-bold text-gray-800 mb-2">JazakAllah Khair!</h4>
+                                        <p className="text-gray-600">Our team will contact you soon InshaAllah.</p>
+                                    </div>
+                                ) : (
+                                    <form onSubmit={handleSubmit} className="space-y-4">
+                                        <div className="space-y-1">
+                                            <label className="text-xs font-semibold text-gray-500 uppercase">Full Name</label>
+                                            <div className="relative">
+                                                <User className="absolute left-3 top-3 text-gray-400" size={18} />
+                                                <input
+                                                    type="text"
+                                                    required
+                                                    placeholder="Your Name"
+                                                    className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div className="space-y-1">
+                                            <label className="text-xs font-semibold text-gray-500 uppercase">Mobile Number</label>
+                                            <div className="relative">
+                                                <Phone className="absolute left-3 top-3 text-gray-400" size={18} />
+                                                <input
+                                                    type="tel"
+                                                    required
+                                                    placeholder="+91 XXXXX XXXXX"
+                                                    className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div className="grid grid-cols-2 gap-4">
+                                            <div className="space-y-1">
+                                                <label className="text-xs font-semibold text-gray-500 uppercase">Interest</label>
+                                                <select className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none bg-white">
+                                                    {TRAVEL_TYPES.map(type => (
+                                                        <option key={type} value={type}>{type}</option>
+                                                    ))}
+                                                </select>
+                                            </div>
+                                            <div className="space-y-1">
+                                                <label className="text-xs font-semibold text-gray-500 uppercase">Preferred Time</label>
+                                                <select className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none bg-white">
+                                                    {CALL_TIMES.map(time => (
+                                                        <option key={time} value={time}>{time.split(' ')[0]}</option>
+                                                    ))}
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div className="space-y-1">
+                                            <label className="text-xs font-semibold text-gray-500 uppercase">Message (Optional)</label>
+                                            <div className="relative">
+                                                <MessageSquare className="absolute left-3 top-3 text-gray-400" size={18} />
+                                                <textarea
+                                                    rows={2}
+                                                    placeholder="Any specific questions?"
+                                                    className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all resize-none"
+                                                ></textarea>
+                                            </div>
+                                        </div>
+
+                                        <button
+                                            type="submit"
+                                            className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-lg shadow-emerald-200 transition-all transform active:scale-95"
+                                        >
+                                            Request Call Back
+                                        </button>
+
+                                        <p className="text-xs text-center text-gray-400 mt-2">
+                                            We respect your privacy. No spam.
+                                        </p>
+                                    </form>
+                                )}
+                            </div>
+                        </motion.div>
+                    </div>
+                )}
+            </AnimatePresence>
+        </>
+    );
+}
