@@ -75,15 +75,7 @@ export default function CallbackPopupModal() {
 
     return (
         <>
-            <button
-                onClick={() => setIsOpen(true)}
-                className="fixed bottom-6 left-6 z-40 bg-white border border-emerald-100 text-emerald-700 px-5 py-3 rounded-full shadow-xl font-semibold hover:bg-emerald-50 transition-all flex items-center gap-2 group"
-            >
-                <div className="bg-emerald-100 p-2 rounded-full group-hover:bg-emerald-200 transition-colors">
-                    <Phone size={18} className="animate-pulse" />
-                </div>
-                <span className="hidden sm:inline">Request Call Back</span>
-            </button>
+            {/* Trigger button removed as it is now handled by WhatsAppFloatingButton */}
 
             <AnimatePresence>
                 {isOpen && (
@@ -156,14 +148,30 @@ export default function CallbackPopupModal() {
                                             </div>
                                         </div>
 
+                                        <div className="space-y-1">
+                                            <label className="text-xs font-semibold text-gray-500 uppercase">Package Interest</label>
+                                            <select name="interest" className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none bg-white">
+                                                <option value="General Inquiry">General Inquiry</option>
+                                                <option value="Ramadan Umrah 2026">Ramadan Umrah 2026 (Premium)</option>
+                                                <option value="Umrah Khidmat Offer">Umrah Khidmat Offer (Special)</option>
+                                                <option value="15 Days Regular">15 Days Regular</option>
+                                                <option value="Haj">Haj Waiting List</option>
+                                            </select>
+                                        </div>
+
                                         <div className="grid grid-cols-2 gap-4">
                                             <div className="space-y-1">
-                                                <label className="text-xs font-semibold text-gray-500 uppercase">Interest</label>
-                                                <select name="interest" className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none bg-white">
-                                                    {TRAVEL_TYPES.map(type => (
-                                                        <option key={type} value={type}>{type}</option>
-                                                    ))}
-                                                </select>
+                                                <label className="text-xs font-semibold text-gray-500 uppercase">Travelers</label>
+                                                <div className="relative">
+                                                    <User className="absolute left-3 top-3 text-gray-400" size={18} />
+                                                    <input
+                                                        type="number"
+                                                        name="travelers"
+                                                        min="1"
+                                                        placeholder="Pax"
+                                                        className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+                                                    />
+                                                </div>
                                             </div>
                                             <div className="space-y-1">
                                                 <label className="text-xs font-semibold text-gray-500 uppercase">Preferred Time</label>

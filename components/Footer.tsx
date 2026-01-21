@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { MapPin, Phone, ArrowRight, Mail } from "lucide-react";
 import { FaWhatsapp, FaFacebook, FaInstagram } from "react-icons/fa";
 import { useState } from "react";
 import { GOOGLE_SCRIPT_URL } from "@/lib/constants";
@@ -38,112 +38,126 @@ export default function Footer() {
     };
 
     return (
-        <footer className="bg-gray-900 text-white pt-16 pb-8 border-t border-gray-800">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-                    {/* Brand Info */}
-                    <div>
-                        <h3 className="text-2xl font-bold font-heading text-emerald-400 mb-4">
-                            Bismillah Haj Tours
-                        </h3>
-                        <p className="text-gray-400 mb-6 leading-relaxed">
-                            Serving the guests of Allah with sincerity, comfort, and verified guidance since our inception. Your journey of a lifetime begins here.
+        <footer className="bg-[#FDFCF8] text-gray-900 pt-12 sm:pt-20 pb-8 relative overflow-hidden border-t border-stone-200 min-h-[auto] lg:aspect-[2.4/1] flex flex-col justify-end">
+            {/* Scenic Background Image - Responsive */}
+            <div className="absolute inset-0 z-0 opacity-100 pointer-events-none">
+                <img
+                    src="/footer-premium.png"
+                    alt="Footer Scenery"
+                    className="w-full h-full object-cover object-bottom sm:object-center"
+                />
+            </div>
+
+            {/* Gradient overlay for text readability - stronger on mobile */}
+            <div className="absolute inset-0 bg-gradient-to-b from-[#FDFCF8] via-[#FDFCF8]/80 to-[#FDFCF8]/30 sm:from-[#FDFCF8]/90 sm:via-[#FDFCF8]/40 sm:to-transparent z-0 pointer-events-none"></div>
+
+            {/* Content Container */}
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 transition-all duration-300">
+                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-4">
+
+                    {/* Brand Column (4 cols) - Full width on mobile */}
+                    <div className="col-span-2 sm:col-span-2 lg:col-span-4 space-y-4 sm:space-y-5">
+                        <div className="flex flex-col">
+                            <span className="text-[10px] sm:text-xs font-bold tracking-[0.3em] text-emerald-800 uppercase mb-1">Since Inception</span>
+                            <h3 className="text-2xl sm:text-3xl font-bold font-heading text-gray-900 tracking-tight">
+                                Bismillah <br className="hidden sm:block" />
+                                <span className="text-emerald-900">Haj Tours</span>
+                            </h3>
+                        </div>
+                        <p className="text-gray-800 leading-relaxed font-medium text-sm sm:text-base pr-4 max-w-sm">
+                            "And proclaim to the people the Hajj..." <span className="text-[10px] sm:text-xs font-bold text-emerald-800">— Surah Al-Hajj [22:27]</span>
                         </p>
-                        <div className="flex space-x-4">
-                            <a href="#" className="text-gray-400 hover:text-white transition-colors">
-                                <FaFacebook size={24} />
-                            </a>
-                            <a href="#" className="text-gray-400 hover:text-white transition-colors">
-                                <FaInstagram size={24} />
-                            </a>
-                            <a href="https://wa.me/919922998701" className="text-gray-400 hover:text-white transition-colors">
-                                <FaWhatsapp size={24} />
-                            </a>
+
+                        <div className="flex space-x-3 pt-2">
+                            {[
+                                { Icon: FaFacebook, href: "#" },
+                                { Icon: FaInstagram, href: "#" },
+                                { Icon: FaWhatsapp, href: "https://wa.me/919579411765" }
+                            ].map(({ Icon, href }, i) => (
+                                <a key={i} href={href} className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/80 border border-stone-300 flex items-center justify-center text-emerald-900 hover:bg-emerald-900 hover:text-white hover:scale-110 transition-all duration-300 shadow-sm backdrop-blur-sm">
+                                    <Icon size={14} className="sm:w-4 sm:h-4" />
+                                </a>
+                            ))}
                         </div>
                     </div>
 
-                    {/* Quick Links */}
-                    <div>
-                        <h4 className="text-lg font-semibold text-white mb-6">Quick Links</h4>
-                        <ul className="space-y-3">
-                            <li>
-                                <Link href="/about" className="text-gray-400 hover:text-emerald-400 transition-colors">
-                                    About Us
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/services" className="text-gray-400 hover:text-emerald-400 transition-colors">
-                                    Our Services
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/ramadan-umrah-2026" className="text-gray-400 hover:text-emerald-400 transition-colors">
-                                    Ramadan Umrah 2026
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/contact" className="text-gray-400 hover:text-emerald-400 transition-colors">
-                                    Contact Support
-                                </Link>
-                            </li>
+                    {/* Links Column (2 cols) */}
+                    <div className="col-span-1 lg:col-span-2">
+                        <h4 className="text-xs sm:text-sm font-bold text-gray-900 mb-3 sm:mb-4 font-heading uppercase tracking-wider border-b border-gray-400 pb-2 inline-block">Explore</h4>
+                        <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
+                            {[
+                                { label: "Our Story", href: "/about" },
+                                { label: "Packages", href: "/ramadan-umrah-2026" },
+                                { label: "Gallery", href: "/gallery" }
+                            ].map((link, i) => (
+                                <li key={i}>
+                                    <Link href={link.href} className="text-gray-800 hover:text-emerald-900 font-semibold transition-colors block">
+                                        {link.label}
+                                    </Link>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 
-                    {/* Contact Details */}
-                    <div>
-                        <h4 className="text-lg font-semibold text-white mb-6">Contact Us</h4>
-                        <ul className="space-y-4">
-                            <li className="flex items-start gap-3">
-                                <MapPin className="text-emerald-500 mt-1 shrink-0" size={18} />
-                                <span className="text-gray-400 text-sm">
+                    {/* Address/Contact Column (3 cols) */}
+                    <div className="col-span-1 lg:col-span-3">
+                        <h4 className="text-xs sm:text-sm font-bold text-gray-900 mb-3 sm:mb-4 font-heading uppercase tracking-wider border-b border-gray-400 pb-2 inline-block">Visit Us</h4>
+                        <ul className="space-y-3 sm:space-y-4 text-xs sm:text-sm">
+                            <li className="flex items-start gap-2 sm:gap-3">
+                                <div className="mt-0.5 text-emerald-800 shrink-0"><MapPin size={16} className="sm:w-[18px] sm:h-[18px]" /></div>
+                                <span className="text-gray-800 leading-relaxed font-medium">
                                     Next to Zam Zam Cafe, Kausarbagh, Kondhwa, Pune – 48
                                 </span>
                             </li>
-                            <li className="flex items-center gap-3">
-                                <Phone className="text-emerald-500 shrink-0" size={18} />
-                                <div className="flex flex-col">
-                                    <span className="text-gray-400 text-sm">Haji Alim Inamdar: +91 9922 998 701</span>
-                                    <span className="text-gray-400 text-sm">Haji A. Basit Sahab: +91 9890 024 227</span>
+                            <li className="flex items-start gap-2 sm:gap-3">
+                                <div className="mt-0.5 text-emerald-800 shrink-0"><Phone size={16} className="sm:w-[18px] sm:h-[18px]" /></div>
+                                <div className="flex flex-col gap-1">
+                                    <p className="text-gray-900 font-bold text-xs sm:text-sm">+91 9579 411 765</p>
                                 </div>
                             </li>
                         </ul>
                     </div>
 
-                    {/* Newsletter / CTA */}
-                    <div>
-                        <h4 className="text-lg font-semibold text-white mb-6">Request Callback</h4>
-                        <p className="text-gray-400 mb-4 text-sm">
-                            Leave your number and we will call you back shortly.
-                        </p>
-                        {submitted ? (
-                            <div className="bg-emerald-900/50 p-4 rounded-lg border border-emerald-500/30 text-emerald-400 text-sm text-center">
-                                Request sent! We'll call you soon.
-                            </div>
-                        ) : (
-                            <form className="space-y-2" onSubmit={handleFooterSubmit}>
-                                <input
-                                    type="tel"
-                                    name="phone"
-                                    placeholder="Mobile Number"
-                                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-emerald-500 transition-colors"
-                                    required
-                                />
-                                <button
-                                    type="submit"
-                                    disabled={submitting}
-                                    className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2 rounded-lg transition-colors disabled:opacity-50"
-                                >
-                                    {submitting ? "Sending..." : "Request Call"}
-                                </button>
-                            </form>
-                        )}
+                    {/* Form Column (3 cols) - Full width on mobile */}
+                    <div className="col-span-2 sm:col-span-2 lg:col-span-3">
+                        <div className="bg-white/70 backdrop-blur-md rounded-xl sm:rounded-2xl p-4 sm:p-5 border border-white/50 shadow-sm">
+                            <h4 className="text-xs sm:text-sm font-bold text-emerald-900 mb-2 sm:mb-3 font-heading uppercase tracking-wide">Callback Request</h4>
+                            {submitted ? (
+                                <div className="bg-emerald-100 p-3 rounded-lg text-emerald-800 text-xs font-bold text-center animate-fade-in">
+                                    We'll call you soon!
+                                </div>
+                            ) : (
+                                <form className="flex flex-col sm:flex-row gap-2" onSubmit={handleFooterSubmit}>
+                                    <input
+                                        type="tel"
+                                        name="phone"
+                                        placeholder="Mobile Number"
+                                        className="flex-1 bg-white/80 border border-stone-300 rounded-lg px-3 py-2.5 sm:py-2 text-gray-900 placeholder-gray-500 font-medium focus:outline-none focus:border-emerald-700 transition-all text-sm sm:text-xs"
+                                        required
+                                    />
+                                    <button
+                                        type="submit"
+                                        disabled={submitting}
+                                        className="bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-2.5 sm:py-2 px-4 rounded-lg transition-all shadow-sm hover:shadow-md disabled:opacity-50 text-sm sm:text-xs whitespace-nowrap"
+                                    >
+                                        Send
+                                    </button>
+                                </form>
+                            )}
+                        </div>
                     </div>
                 </div>
 
-                <div className="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500 text-sm">
-                    <p>© {new Date().getFullYear()} Bismillah Haj Tours And Travels Pvt. Ltd. All rights reserved.</p>
+                {/* Bottom Bar - Copyright */}
+                <div className="border-t border-gray-300 mt-8 sm:mt-16 lg:mt-40 pt-4 sm:pt-6 text-center relative z-10">
+                    <p className="text-gray-600 text-[10px] sm:text-xs font-medium">
+                        © {new Date().getFullYear()} Bismillah Haj Tours & Travels. All rights reserved.
+                    </p>
                 </div>
             </div>
+
+            {/* Subtle Bottom Border Strip */}
+            <div className="absolute bottom-0 left-0 w-full h-1.5 sm:h-2 bg-gradient-to-r from-emerald-800 via-emerald-600 to-emerald-800 z-10"></div>
         </footer>
     );
 }

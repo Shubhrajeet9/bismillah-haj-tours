@@ -24,10 +24,10 @@ export default function SpecialOfferBanner() {
                         </div>
 
                         <h2 className="text-5xl md:text-7xl font-extrabold font-heading text-white leading-tight tracking-tight">
-                            Pay for <span className="text-emerald-200">20 Hajj</span>, <br />
+                            Pay for <span className="text-emerald-200">20 Umrah</span>, <br />
                             {/* Glowing text effect for high impact */}
                             <span className="relative inline-block mt-2 text-yellow-400 drop-shadow-[0_0_35px_rgba(250,204,21,0.4)]">
-                                Get 1 Hajj FREE!
+                                Get 1 Umrah FREE!
                             </span>
                         </h2>
 

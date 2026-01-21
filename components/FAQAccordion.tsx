@@ -6,10 +6,7 @@ import { Plus, Minus } from "lucide-react";
 import clsx from "clsx";
 
 const faqs = [
-    {
-        question: "Do you provide direct flights from Pune?",
-        answer: "Yes, we prioritize direct flights from Pune (or Mumbai with AC bus drop) to Jeddah/Madinah to ensure maximum comfort for our pilgrims.",
-    },
+
     {
         question: "Is food included in the package?",
         answer: "Absolutely. We provide 3 times daily buffet meals including Indian cuisine, ensuring you get the taste of home while on your spiritual journey.",
