@@ -88,7 +88,7 @@ export default function Footer() {
                             {[
                                 { label: "Our Story", href: "/about" },
                                 { label: "Packages", href: "/ramadan-umrah-2026" },
-                                { label: "Gallery", href: "/gallery" }
+                                { label: "Gallery", href: "/#gallery" }
                             ].map((link, i) => (
                                 <li key={i}>
                                     <Link href={link.href} className="text-gray-800 hover:text-emerald-900 font-semibold transition-colors block">

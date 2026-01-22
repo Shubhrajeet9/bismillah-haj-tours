@@ -22,7 +22,7 @@ export default function HomeClient() {
   return (
     <div className="flex flex-col gap-0">
       {/* HERO SECTION */}
-      <section className="relative min-h-[90vh] flex items-center justify-center bg-transparent overflow-hidden pt-24 pb-12 lg:pt-10 lg:pb-0">
+      <section className="relative min-h-[85vh] lg:min-h-[90vh] flex items-center justify-center bg-transparent overflow-hidden pt-28 pb-12 lg:pt-10 lg:pb-0">
         {/* Mobile Background Image - Visible only on small screens */}
         <div className="absolute inset-0 z-0 lg:hidden">
           <Image
@@ -141,7 +141,7 @@ export default function HomeClient() {
             <p className="text-gray-600 mt-4 max-w-2xl mx-auto">Designed for your comfort, focused on your Ibadah. Choose the package that suits you best.</p>
           </FadeIn>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Package 1: Ramadan Umrah - FEATURED */}
             <FadeIn delay={0.1} className="bg-white rounded-3xl overflow-hidden shadow-xl border-2 border-emerald-500 hover:shadow-2xl transition-all duration-300 group flex flex-col relative h-full ring-4 ring-emerald-100">
               {/* Animated Glow Effect */}
@@ -156,8 +156,8 @@ export default function HomeClient() {
 
               <div className="relative h-56 overflow-hidden mt-7">
                 <Image
-                  src="/hotels/manart Al misk.jpg"
-                  alt="Ramadan Umrah"
+                  src="/kaaba-hero.png"
+                  alt="Ramadan Umrah 2026"
                   fill
                   className="object-cover group-hover:scale-110 transition-transform duration-700"
                 />
@@ -216,8 +216,8 @@ export default function HomeClient() {
               </div>
               <div className="relative h-56 overflow-hidden mt-6">
                 <Image
-                  src="/hotels/jada.png"
-                  alt="Umrah Khidmat"
+                  src="/hotels/Markazia.jpg"
+                  alt="Umrah Khidmat Offer"
                   fill
                   className="object-cover group-hover:scale-110 transition-transform duration-700"
                 />
@@ -277,7 +277,7 @@ export default function HomeClient() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                 <div className="absolute bottom-4 left-4 text-white">
                   <p className="text-sm font-medium text-emerald-300 mb-1">Budget Friendly</p>
-                  <h3 className="text-xl font-bold">15 Days Regular</h3>
+                  <h3 className="text-xl font-bold">Umrah 15 Days Regular</h3>
                 </div>
               </div>
               <div className="p-6 flex flex-col flex-grow">

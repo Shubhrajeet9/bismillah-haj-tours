@@ -201,7 +201,7 @@ export default function RamadanClient() {
                 </FadeIn>
 
                 {/* Highlights Grid */}
-                <div className="grid md:grid-cols-3 gap-6 mb-16">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
                     {[
                         "Full Ramadan Stay",
                         "Eid Celebration in Madinah",
@@ -221,7 +221,7 @@ export default function RamadanClient() {
                 {/* Accommodations */}
                 <FadeIn className="mb-16">
                     <h2 className="text-3xl font-bold text-gray-900 mb-8 border-l-4 border-emerald-500 pl-4">Premium Accommodation</h2>
-                    <div className="grid md:grid-cols-2 gap-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                         <HotelCard
                             name="Manar Al Misk"
                             location="Makkah"
@@ -295,9 +295,9 @@ export default function RamadanClient() {
                 <FadeIn className="mb-16">
                     <h2 className="text-3xl font-bold text-gray-900 mb-8 border-l-4 border-emerald-500 pl-4">More Available Packages</h2>
                     {loading ? (
-                        <div className="min-h-[200px] flex items-center justify-center">
+                        <section className="relative min-h-[40vh] py-20 sm:py-32 flex items-center justify-center overflow-hidden">
                             <Loader2 className="animate-spin text-emerald-600" size={32} />
-                        </div>
+                        </section>
                     ) : error ? (
                         <div className="bg-red-50 p-6 rounded-xl text-center text-red-600 flex flex-col items-center gap-2">
                             <AlertCircle size={32} />

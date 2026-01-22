@@ -25,7 +25,7 @@ export default function ReelsWidget() {
                 <motion.div
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="fixed bottom-4 sm:bottom-24 left-3 sm:left-4 z-40 cursor-pointer"
+                    className="fixed bottom-4 sm:bottom-6 left-3 sm:left-4 z-40 cursor-pointer"
                     onClick={() => setIsOpen(true)}
                     whileHover={{ scale: 1.05 }}
                 >

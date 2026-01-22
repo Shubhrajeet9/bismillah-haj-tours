@@ -28,7 +28,7 @@ const images = [
 
 export default function GallerySection() {
     return (
-        <section className="py-24 bg-white">
+        <section id="gallery" className="py-24 bg-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-16">
                     <h2 className="text-3xl font-bold font-heading text-emerald-900 mb-4">
@@ -39,7 +39,7 @@ export default function GallerySection() {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-4 grid-rows-3 md:grid-rows-2 gap-4 h-[600px]">
+                <div className="grid grid-cols-2 md:grid-cols-4 grid-rows-3 md:grid-rows-2 gap-4 min-h-[400px] h-auto md:h-[600px]">
                     {images.map((img, idx) => (
                         <motion.div
                             key={idx}

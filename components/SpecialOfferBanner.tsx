@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 
 export default function SpecialOfferBanner() {
     return (
-        <section className="relative w-full py-20 px-4 overflow-hidden bg-[#064e3b]">
+        <section className="relative w-full py-12 sm:py-20 px-4 overflow-hidden bg-[#064e3b]">
             {/* Clean Deep Green Background with subtle gradient */}
             <div className="absolute inset-0 bg-gradient-to-br from-emerald-900 to-[#064e3b]"></div>
 

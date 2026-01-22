@@ -15,7 +15,7 @@ export default function RegularUmrahClient() {
     return (
         <div className="bg-gray-50 min-h-screen pb-24">
             {/* Header */}
-            <div className="relative bg-[#1e293b] text-white py-20 overflow-hidden">
+            <div className="relative bg-[#1e293b] text-white py-12 sm:py-20 overflow-hidden">
                 <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')]"></div>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
                     <FadeIn>
@@ -79,7 +79,7 @@ export default function RegularUmrahClient() {
                 {/* Accommodations */}
                 <FadeIn delay={0.3}>
                     <h2 className="text-3xl font-bold text-gray-900 mb-8 border-l-4 border-emerald-500 pl-4">Accommodation Details</h2>
-                    <div className="grid md:grid-cols-2 gap-8 mb-16">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-16">
                         <HotelCard
                             name="Standard Hotel Makkah"
                             location="Makkah"

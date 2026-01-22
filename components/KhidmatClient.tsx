@@ -14,7 +14,7 @@ export default function KhidmatClient() {
     return (
         <div className="bg-white min-h-screen">
             {/* Premium Header Section */}
-            <div className="relative bg-[#064e3b] text-white py-20 overflow-hidden">
+            <div className="relative bg-[#064e3b] text-white py-12 sm:py-20 overflow-hidden">
                 {/* Background Effects */}
                 <div className="absolute inset-0 bg-gradient-to-br from-emerald-900 to-[#064e3b]"></div>
                 <div className="absolute inset-0 opacity-[0.03] bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
@@ -141,7 +141,7 @@ export default function KhidmatClient() {
                 {/* Hotels */}
                 <FadeIn delay={0.6}>
                     <h2 className="text-3xl font-bold text-gray-900 mb-8">Offer Hotels</h2>
-                    <div className="grid md:grid-cols-2 gap-8 mb-12">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12">
                         <HotelCard
                             name="Jada Ajjayd"
                             location="Makkah"
