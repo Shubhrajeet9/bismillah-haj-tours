@@ -54,7 +54,7 @@ export default function HomeClient() {
 
             <FadeIn delay={0.2} className="space-y-3 lg:space-y-4">
               <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold font-heading text-white lg:text-gray-900 leading-[1.1] tracking-tight">
-                Umrah & Hajj, <br />
+                Umrah & Haj, <br />
                 <span className="text-emerald-400 lg:text-emerald-600">made peaceful.</span>
               </h1>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light text-gray-200 lg:text-gray-500 font-heading" dir="rtl">
@@ -141,20 +141,14 @@ export default function HomeClient() {
             <p className="text-gray-600 mt-4 max-w-2xl mx-auto">Designed for your comfort, focused on your Ibadah. Choose the package that suits you best.</p>
           </FadeIn>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
             {/* Package 1: Ramadan Umrah - FEATURED */}
-            <FadeIn delay={0.1} className="bg-white rounded-3xl overflow-hidden shadow-xl border-2 border-emerald-500 hover:shadow-2xl transition-all duration-300 group flex flex-col relative h-full ring-4 ring-emerald-100">
-              {/* Animated Glow Effect */}
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-emerald-600 to-emerald-400 rounded-3xl opacity-20 blur group-hover:opacity-30 transition-opacity"></div>
-
-              {/* Top Banner */}
-              <div className="absolute top-0 inset-x-0 bg-gradient-to-r from-emerald-600 to-emerald-500 text-white text-center text-xs py-1.5 font-bold tracking-widest uppercase z-20 flex items-center justify-center gap-2">
-                <span className="w-2 h-2 bg-white rounded-full animate-pulse"></span>
+            <FadeIn delay={0.1} className="bg-white rounded-3xl overflow-hidden shadow-lg border border-emerald-500 hover:shadow-2xl transition-all duration-300 group flex flex-col relative h-full">
+              <div className="absolute top-0 inset-x-0 bg-emerald-600 text-white text-center text-[10px] py-1 font-bold tracking-widest uppercase z-20">
                 Limited Seats Available
-                <span className="w-2 h-2 bg-white rounded-full animate-pulse"></span>
               </div>
 
-              <div className="relative h-56 overflow-hidden mt-7">
+              <div className="relative h-56 xl:h-48 overflow-hidden mt-6">
                 <Image
                   src="/kaaba-hero.png"
                   alt="Ramadan Umrah 2026"
@@ -162,59 +156,111 @@ export default function HomeClient() {
                   className="object-cover group-hover:scale-110 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                <div className="absolute bottom-4 left-4 text-white">
-                  <p className="text-sm font-medium text-emerald-300 mb-1">Full Month Experience</p>
-                  <h3 className="text-2xl font-bold">Ramadan Umrah 2026</h3>
+                <div className="absolute bottom-4 left-4 text-white text-left">
+                  <p className="text-[10px] font-medium text-emerald-300 mb-0.5">Full Month Experience</p>
+                  <h3 className="text-lg font-bold">Ramadan Umrah 2026</h3>
                 </div>
-                {/* Corner Badge */}
-                <div className="absolute top-2 right-2 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded-lg shadow-lg animate-pulse">
-                  🔥 MOST POPULAR
+                <div className="absolute top-2 right-2 bg-red-500 text-white text-[9px] font-black px-2 py-0.5 rounded shadow-lg animate-pulse z-30">
+                  🔥 POPULAR
                 </div>
               </div>
-              <div className="p-6 flex flex-col flex-grow relative">
-                {/* Mini Countdown Timer */}
+
+              <div className="p-5 flex flex-col flex-grow relative bg-white">
                 <MiniCountdown targetDate={new Date("2026-02-16T00:00:00")} />
 
                 <div className="space-y-3 mb-6 flex-grow">
                   <div className="flex justify-between items-center text-sm border-b border-gray-100 pb-2">
-                    <span className="text-gray-500">Departure</span>
-                    <span className="font-semibold text-gray-900">16 Feb 2026</span>
+                    <span className="text-gray-400 font-bold uppercase text-[10px]">Departure</span>
+                    <span className="font-bold text-emerald-950">16 Feb 2026</span>
                   </div>
                   <div className="flex justify-between items-center text-sm border-b border-gray-100 pb-2">
-                    <span className="text-gray-500">Duration</span>
-                    <span className="font-semibold text-gray-900">Full Ramadan</span>
+                    <span className="text-gray-400 font-bold uppercase text-[10px]">Duration</span>
+                    <span className="font-bold text-emerald-950">Full Month</span>
                   </div>
-                  <div className="flex justify-between items-center text-sm pb-2">
-                    <span className="text-gray-500">Flight</span>
-                    <span className="font-semibold text-gray-900">Flight Included</span>
+                  <div className="flex justify-between items-center text-sm pb-1">
+                    <span className="text-gray-400 font-bold uppercase text-[10px]">Flight</span>
+                    <span className="font-bold text-emerald-950">Included</span>
                   </div>
                 </div>
+
                 <div className="mb-6">
-                  <p className="text-xs text-gray-400">Starting from</p>
+                  <p className="text-[10px] text-gray-400 uppercase font-bold tracking-widest mb-1">Starting from</p>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-3xl font-bold text-emerald-700">₹1,70,000</span>
-                    <span className="text-xs text-gray-400">*</span>
+                    <span className="text-2xl font-black text-emerald-900 tracking-tight">₹1,70,000</span>
+                    <span className="text-xs text-gray-400 font-bold">*</span>
                   </div>
                 </div>
-                <Link href="/ramadan-umrah-2026" className="w-full block text-center bg-emerald-600 text-white py-4 rounded-xl font-bold hover:bg-emerald-700 transition-colors mb-3 shadow-lg shadow-emerald-200 text-lg">
+
+                <Link href="/ramadan-umrah-2026" className="w-full block text-center bg-emerald-600 text-white py-3 rounded-xl font-bold hover:bg-emerald-700 transition-all mb-3 shadow-lg shadow-emerald-200/50 active:scale-[0.98]">
                   Book Now →
                 </Link>
-                <a
-                  href="/brochure/ramzan-umrah2026.jpeg"
-                  download="Ramadan_Umrah_2026_Brochure"
-                  className="w-full flex items-center justify-center gap-2 text-center border-2 border-gray-200 text-gray-600 py-3 rounded-xl font-semibold hover:border-emerald-600 hover:text-emerald-600 transition-colors"
-                >
-                  <Download size={18} /> Download Brochure
+                <a href="/brochure/ramzan-umrah2026.jpeg" download className="w-full flex items-center justify-center gap-2 border border-emerald-100 text-emerald-600 py-2 rounded-xl font-bold hover:bg-emerald-50 transition-all text-xs">
+                  <Download size={14} /> Brochure
+                </a>
+              </div>
+            </FadeIn>
+
+            {/* Package 1.5: Ramadan Umrah - 20 DAYS */}
+            <FadeIn delay={0.15} className="bg-white rounded-3xl overflow-hidden shadow-lg border border-emerald-100 hover:shadow-2xl transition-all duration-300 group flex flex-col relative h-full">
+              <div className="absolute top-0 inset-x-0 bg-emerald-600 text-white text-center text-[10px] py-1 font-bold tracking-widest uppercase z-20">
+                Premium 20 Days Offer
+              </div>
+
+              <div className="relative h-56 xl:h-48 overflow-hidden mt-6">
+                <Image
+                  src="/kaaba-hero.png"
+                  alt="Ramadan Umrah 2026"
+                  fill
+                  className="object-cover group-hover:scale-110 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                <div className="absolute bottom-4 left-4 text-white text-left">
+                  <p className="text-[10px] font-medium text-emerald-300 mb-0.5">Short Stay Option</p>
+                  <h3 className="text-lg font-bold">Ramadan Umrah 2026 (20D)</h3>
+                </div>
+              </div>
+
+              <div className="p-5 flex flex-col flex-grow relative bg-white">
+                <MiniCountdown targetDate={new Date("2026-02-16T00:00:00")} />
+
+                <div className="space-y-3 mb-6 flex-grow">
+                  <div className="flex justify-between items-center text-sm border-b border-gray-100 pb-2">
+                    <span className="text-gray-400 font-bold uppercase text-[10px]">Departure</span>
+                    <span className="font-bold text-emerald-950">16 Feb 2026</span>
+                  </div>
+                  <div className="flex justify-between items-center text-sm border-b border-gray-100 pb-2">
+                    <span className="text-gray-400 font-bold uppercase text-[10px]">Duration</span>
+                    <span className="font-bold text-emerald-950">20 Days Stay</span>
+                  </div>
+                  <div className="flex justify-between items-center text-sm pb-1">
+                    <span className="text-gray-400 font-bold uppercase text-[10px]">Hotel</span>
+                    <span className="font-bold text-emerald-950">Premium</span>
+                  </div>
+                </div>
+
+                <div className="mb-6">
+                  <p className="text-[10px] text-gray-400 uppercase font-bold tracking-widest mb-1">Starting from</p>
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-2xl font-black text-emerald-900 tracking-tight">₹1,50,000</span>
+                    <span className="text-xs text-gray-400 font-bold">*</span>
+                  </div>
+                </div>
+
+                <Link href="/ramadan-umrah-2026" className="w-full block text-center bg-emerald-600 text-white py-3 rounded-xl font-bold hover:bg-emerald-700 transition-all mb-3 shadow-lg shadow-emerald-200/50 active:scale-[0.98]">
+                  Book Now →
+                </Link>
+                <a href="/brochure/ramzan-umrah2026.jpeg" download className="w-full flex items-center justify-center gap-2 border border-emerald-100 text-emerald-600 py-2 rounded-xl font-bold hover:bg-emerald-50 transition-all text-xs">
+                  <Download size={14} /> Brochure
                 </a>
               </div>
             </FadeIn>
 
             {/* Package 2: Umrah Khidmat (Special) */}
-            <FadeIn delay={0.2} className="bg-white rounded-3xl overflow-hidden shadow-lg border-2 border-emerald-500 relative transform md:-translate-y-4 hover:shadow-2xl transition-all duration-300 group flex flex-col h-full">
-              <div className="absolute top-0 inset-x-0 bg-emerald-500 text-white text-center text-sm py-1 font-bold tracking-widest uppercase">
+            <FadeIn delay={0.2} className="bg-white rounded-3xl overflow-hidden shadow-lg border border-emerald-100 hover:shadow-2xl transition-all duration-300 group flex flex-col h-full relative">
+              <div className="absolute top-0 inset-x-0 bg-emerald-600 text-white text-center text-[10px] py-1 font-bold tracking-widest uppercase z-20">
                 Best Value Offer
               </div>
-              <div className="relative h-56 overflow-hidden mt-6">
+              <div className="relative h-56 xl:h-48 overflow-hidden mt-6">
                 <Image
                   src="/hotels/Markazia.jpg"
                   alt="Umrah Khidmat Offer"
@@ -222,52 +268,59 @@ export default function HomeClient() {
                   className="object-cover group-hover:scale-110 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                <div className="absolute bottom-4 left-4 text-white">
-                  <p className="text-sm font-medium text-emerald-300 mb-1">Group Special</p>
-                  <h3 className="text-xl font-bold">Umrah Khidmat Offer</h3>
+                <div className="absolute bottom-4 left-4 text-white text-left">
+                  <p className="text-[10px] font-medium text-emerald-300 mb-0.5">Group Special</p>
+                  <h3 className="text-lg font-bold">Umrah Khidmat Offer</h3>
                 </div>
               </div>
-              <div className="p-6 flex flex-col flex-grow bg-emerald-50/30">
+
+              <div className="p-5 flex flex-col flex-grow bg-white">
+                {/* Symmetry Spacer */}
+                <div className="h-[52px] w-full bg-emerald-50/50 rounded-xl mb-4 border border-emerald-100/30 flex items-center justify-center">
+                  <span className="text-emerald-700 text-[9px] font-black uppercase tracking-tighter opacity-60">Verified Experience</span>
+                </div>
+
                 <div className="space-y-3 mb-6 flex-grow">
-                  <div className="flex justify-between items-center text-sm border-b border-emerald-100 pb-2">
-                    <span className="text-gray-500">Dates</span>
-                    <span className="font-semibold text-gray-900">Nov 2025</span>
+                  <div className="flex justify-between items-center text-sm border-b border-gray-100 pb-2">
+                    <span className="text-gray-400 font-bold uppercase text-[10px]">Airline</span>
+                    <span className="font-bold text-emerald-950">Saudi Airlines</span>
                   </div>
-                  <div className="flex justify-between items-center text-sm border-b border-emerald-100 pb-2">
-                    <span className="text-gray-500">Airline</span>
-                    <span className="font-semibold text-gray-900">Saudi Airlines</span>
+                  <div className="flex justify-between items-center text-sm border-b border-gray-100 pb-2">
+                    <span className="text-gray-400 font-bold uppercase text-[10px]">Dates</span>
+                    <span className="font-bold text-emerald-950">Nov 2025</span>
                   </div>
-                  <div className="flex justify-between items-center text-sm pb-2">
-                    <span className="text-gray-500">Includes</span>
-                    <span className="font-semibold text-gray-900">Laundry & Ziyarat</span>
+                  <div className="flex justify-between items-center text-sm pb-1">
+                    <span className="text-gray-400 font-bold uppercase text-[10px]">Includes</span>
+                    <span className="font-bold text-emerald-950">Full Services</span>
                   </div>
                 </div>
+
                 <div className="mb-6">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="bg-red-100 text-red-600 text-[10px] font-bold px-2 py-0.5 rounded-full">SAVE ₹20k</span>
-                    <span className="text-sm text-gray-400 line-through">₹1,15,000</span>
+                    <span className="bg-red-50 text-red-600 text-[9px] font-black px-1.5 py-0.5 rounded uppercase font-bold">Save ₹20k</span>
+                    <span className="text-[10px] text-gray-400 line-through font-bold">₹1,15,000</span>
                   </div>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-3xl font-bold text-emerald-600">₹95,000</span>
-                    <span className="text-xs text-gray-400">*</span>
+                    <span className="text-2xl font-black text-emerald-600 tracking-tight">₹95,000</span>
+                    <span className="text-xs text-gray-400 font-bold">*</span>
                   </div>
                 </div>
-                <Link href="/umrah-khidmat-offer" className="w-full block text-center bg-emerald-600 text-white py-3 rounded-xl font-bold hover:bg-emerald-700 transition-colors shadow-lg shadow-emerald-200 mb-3">
-                  View Special Offer
+
+                <Link href="/umrah-khidmat-offer" className="w-full block text-center bg-emerald-600 text-white py-3 rounded-xl font-bold hover:bg-emerald-700 transition-all mb-3 shadow-lg shadow-emerald-200/50 active:scale-[0.98]">
+                  View Offer →
                 </Link>
-                <a
-                  href="/brochure/special-unrah offer.jpeg"
-                  download="Umrah_Khidmat_Offer_Brochure"
-                  className="w-full flex items-center justify-center gap-2 text-center border-2 border-emerald-200 text-emerald-700 py-3 rounded-xl font-semibold hover:bg-emerald-50 transition-colors"
-                >
-                  <Download size={18} /> Download Brochure
+                <a href="/brochure/special-unrah offer.jpeg" download className="w-full flex items-center justify-center gap-2 border border-emerald-100 text-emerald-700 py-2 rounded-xl font-bold hover:bg-emerald-50 transition-all text-xs">
+                  <Download size={14} /> Brochure
                 </a>
               </div>
             </FadeIn>
 
             {/* Package 3: 15 Days Regular */}
-            <FadeIn delay={0.3} className="bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 hover:shadow-2xl transition-all duration-300 group flex flex-col h-full">
-              <div className="relative h-56 overflow-hidden">
+            <FadeIn delay={0.3} className="bg-white rounded-3xl overflow-hidden shadow-lg border border-emerald-100 hover:shadow-2xl transition-all duration-300 group flex flex-col h-full relative">
+              <div className="absolute top-0 inset-x-0 bg-emerald-600 text-white text-center text-[10px] py-1 font-bold tracking-widest uppercase z-20">
+                Regular Choice
+              </div>
+              <div className="relative h-56 xl:h-48 overflow-hidden mt-6">
                 <Image
                   src="/hotels/hayah-plaza.jpg"
                   alt="Regular Umrah"
@@ -275,57 +328,95 @@ export default function HomeClient() {
                   className="object-cover group-hover:scale-110 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                <div className="absolute bottom-4 left-4 text-white">
-                  <p className="text-sm font-medium text-emerald-300 mb-1">Budget Friendly</p>
-                  <h3 className="text-xl font-bold">Umrah 15 Days Regular</h3>
+                <div className="absolute bottom-4 left-4 text-white text-left">
+                  <p className="text-[10px] font-medium text-emerald-300 mb-0.5">Budget Friendly</p>
+                  <h3 className="text-lg font-bold">Umrah 15 Days Regular</h3>
                 </div>
               </div>
-              <div className="p-6 flex flex-col flex-grow">
+
+              <div className="p-5 flex flex-col flex-grow bg-white">
+                {/* Symmetry Spacer */}
+                <div className="h-[52px] w-full bg-gray-50/50 rounded-xl mb-4 border border-gray-100/30 flex items-center justify-center">
+                  <span className="text-gray-400 text-[9px] font-black uppercase tracking-tighter opacity-60">Verified Experience</span>
+                </div>
+
                 <div className="space-y-3 mb-6 flex-grow">
                   <div className="flex justify-between items-center text-sm border-b border-gray-100 pb-2">
-                    <span className="text-gray-500">Duration</span>
-                    <span className="font-semibold text-gray-900">15 Days</span>
+                    <span className="text-gray-400 font-bold uppercase text-[10px]">Duration</span>
+                    <span className="font-bold text-emerald-950">15 Days Stay</span>
                   </div>
                   <div className="flex justify-between items-center text-sm border-b border-gray-100 pb-2">
-                    <span className="text-gray-500">Flight</span>
-                    <span className="font-semibold text-gray-900">Akasa Air</span>
+                    <span className="text-gray-400 font-bold uppercase text-[10px]">Flight</span>
+                    <span className="font-bold text-emerald-950">Akasa Air</span>
                   </div>
-                  <div className="flex justify-between items-center text-sm pb-2">
-                    <span className="text-gray-500">Dates</span>
-                    <span className="font-semibold text-gray-900">Flexible 2025</span>
+                  <div className="flex justify-between items-center text-sm pb-1">
+                    <span className="text-gray-400 font-bold uppercase text-[10px]">Dates</span>
+                    <span className="font-bold text-emerald-950">Flexible 2025</span>
                   </div>
                 </div>
+
                 <div className="mb-6">
-                  <p className="text-xs text-gray-400">Starting from</p>
+                  <p className="text-[10px] text-gray-400 uppercase font-bold tracking-widest mb-1">Starting from</p>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-3xl font-bold text-gray-900">₹84,999</span>
-                    <span className="text-xs text-gray-400">*</span>
+                    <span className="text-2xl font-black text-emerald-950 tracking-tight">₹84,999</span>
+                    <span className="text-xs text-gray-400 font-bold">*</span>
                   </div>
                 </div>
-                <Link href="/umrah-regular" className="w-full block text-center bg-white border-2 border-gray-900 text-gray-900 py-3 rounded-xl font-bold hover:bg-gray-900 hover:text-white transition-colors mb-3">
-                  Check Availability
+
+                <Link href="/umrah-regular" className="w-full block text-center bg-emerald-600 text-white py-3 rounded-xl font-bold hover:bg-emerald-700 transition-all mb-3 shadow-lg shadow-emerald-200/50 active:scale-[0.98]">
+                  Enquire Now →
                 </Link>
-                <a
-                  href="/brochure/regular.jpeg"
-                  download="15_Days_Regular_Brochure"
-                  className="w-full flex items-center justify-center gap-2 text-center border-2 border-gray-200 text-gray-600 py-3 rounded-xl font-semibold hover:border-gray-900 hover:text-gray-900 transition-colors"
-                >
-                  <Download size={18} /> Download Brochure
+                <a href="/brochure/regular.jpeg" download className="w-full flex items-center justify-center gap-2 border border-emerald-100 text-emerald-600 py-2 rounded-xl font-bold hover:bg-emerald-50 transition-all text-xs">
+                  <Download size={14} /> Brochure
                 </a>
               </div>
             </FadeIn>
           </div>
 
-          <FadeIn delay={0.4} className="mt-12 p-8 bg-emerald-900 rounded-3xl text-center text-white relative overflow-hidden">
-            <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')]"></div>
-            <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 max-w-4xl mx-auto">
-              <div className="text-left">
-                <h3 className="text-2xl font-bold mb-2">Planning for Hajj?</h3>
-                <p className="text-emerald-200">Join our waiting list for the upcoming Hajj season. Limited slots available.</p>
+          <FadeIn delay={0.4} className="mt-12 p-8 md:p-12 bg-emerald-950 rounded-[2rem] text-center text-white relative overflow-hidden group">
+            {/* Background Image with Overlay */}
+            <div className="absolute inset-0 z-0">
+              <Image
+                src="/hajj-banner.png"
+                alt="Hajj Pilgrimage"
+                fill
+                className="object-cover opacity-40 group-hover:scale-105 transition-transform duration-1000"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-emerald-950 via-emerald-950/80 to-transparent" />
+            </div>
+
+            <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8 max-w-6xl mx-auto">
+              <div className="text-left md:max-w-xl">
+                <span className="inline-block bg-white/10 backdrop-blur-md text-emerald-300 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest mb-4">
+                  Registration Open
+                </span>
+                <h3 className="text-3xl md:text-4xl font-bold mb-4 font-heading leading-tight text-white">
+                  Planning for <span className="text-emerald-400">Haj 2026?</span>
+                </h3>
+                <p className="text-emerald-100/80 text-lg leading-relaxed mb-6">
+                  Join our exclusive waiting list for the upcoming Haj season. Limited slots available for premium service packages.
+                </p>
+                <div className="flex items-center gap-4 text-sm text-emerald-200/60 font-medium">
+                  <span className="flex items-center gap-1.5">
+                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    Limited Availability
+                  </span>
+                  <span className="w-1 h-1 rounded-full bg-white/20" />
+                  <span>Verified Operator</span>
+                </div>
               </div>
-              <button onClick={openBookingModal} className="shrink-0 bg-white text-emerald-900 px-8 py-3 rounded-full font-bold hover:bg-emerald-50 transition-colors">
-                Enquire for Hajj
-              </button>
+
+              <div className="shrink-0 space-y-3 w-full md:w-auto">
+                <button
+                  onClick={openBookingModal}
+                  className="w-full md:w-auto bg-white text-emerald-950 px-10 py-4 rounded-2xl font-black hover:bg-emerald-50 transition-all shadow-xl shadow-white/10 active:scale-[0.98] text-lg"
+                >
+                  Enquire for Haj
+                </button>
+                <p className="text-[10px] text-emerald-300/50 text-center md:text-right">
+                  *Advance registration highly recommended
+                </p>
+              </div>
             </div>
           </FadeIn>
         </div>
@@ -345,7 +436,7 @@ export default function HomeClient() {
               <h2 className="text-3xl font-bold text-gray-900 mb-8 uppercase font-heading text-left">Inclusion</h2>
               <div className="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-9 gap-6 text-left">
                 {[
-                  { icon: <FileCheck strokeWidth={1.5} />, label: "Hajj Visa" },
+                  { icon: <FileCheck strokeWidth={1.5} />, label: "Haj Visa" },
                   { icon: <Plane strokeWidth={1.5} />, label: "Ticket" },
                   { icon: <Hotel strokeWidth={1.5} />, label: "Stay" },
                   { icon: <Utensils strokeWidth={1.5} />, label: "Meals" },
@@ -536,6 +627,6 @@ export default function HomeClient() {
           </div>
         </FadeIn>
       </section>
-    </div>
+    </div >
   );
 }

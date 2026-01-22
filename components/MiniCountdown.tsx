@@ -43,19 +43,24 @@ export default function MiniCountdown({ targetDate }: MiniCountdownProps) {
     if (!mounted) return null;
 
     return (
-        <div className="bg-emerald-900 rounded-xl p-3 mb-4">
-            <div className="flex items-center justify-between gap-2">
-                <span className="text-emerald-200 text-[10px] font-bold uppercase tracking-wide">Departing in</span>
-                <div className="flex gap-1.5">
+        <div className="bg-emerald-950 rounded-xl p-2.5 mb-4 shadow-inner">
+            <div className="flex items-center justify-between gap-1">
+                <div className="flex flex-col leading-tight">
+                    <span className="text-emerald-400 text-[8px] font-black uppercase tracking-tighter">Departing</span>
+                    <span className="text-white text-[10px] font-black uppercase tracking-tighter">In</span>
+                </div>
+                <div className="flex gap-1">
                     {[
                         { value: timeLeft.days, label: "D" },
                         { value: timeLeft.hours, label: "H" },
                         { value: timeLeft.minutes, label: "M" },
                         { value: timeLeft.seconds, label: "S" },
                     ].map((item, i) => (
-                        <div key={i} className="bg-white/10 rounded-md px-2 py-1 text-center min-w-[32px]">
-                            <span className="text-white text-sm font-bold">{String(item.value).padStart(2, "0")}</span>
-                            <span className="text-emerald-300 text-[8px] font-medium ml-0.5">{item.label}</span>
+                        <div key={i} className="bg-white/10 rounded-lg px-1.5 py-1 text-center min-w-[34px] flex flex-col items-center justify-center border border-white/5">
+                            <div className="flex items-baseline gap-0.5">
+                                <span className="text-white text-base font-black tabular-nums">{String(item.value).padStart(2, "0")}</span>
+                                <span className="text-emerald-400 text-[8px] font-bold">{item.label}</span>
+                            </div>
                         </div>
                     ))}
                 </div>

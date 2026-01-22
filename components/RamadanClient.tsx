@@ -314,9 +314,6 @@ export default function RamadanClient() {
                                             fill
                                             className="object-cover group-hover:scale-105 transition-transform duration-700"
                                         />
-                                        <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-bold text-emerald-800 shadow-sm border border-emerald-100">
-                                            {pkg.price}
-                                        </div>
                                     </div>
 
                                     <div className="p-6 flex flex-col flex-grow">
@@ -346,7 +343,7 @@ export default function RamadanClient() {
                                             </div>
                                         </div>
 
-                                        <div className="border-t border-gray-100 pt-4 mb-6">
+                                        <div className="border-t border-gray-100 pt-4 mb-4">
                                             <div className="flex flex-wrap gap-2">
                                                 {pkg.features.map((feature, i) => (
                                                     <span key={i} className="bg-emerald-50 text-emerald-700 text-xs px-2.5 py-1 rounded-md font-medium flex items-center gap-1">
@@ -356,9 +353,17 @@ export default function RamadanClient() {
                                             </div>
                                         </div>
 
+                                        <div className="mb-6">
+                                            <p className="text-[10px] text-gray-400 uppercase font-bold tracking-widest mb-1">Starting from</p>
+                                            <div className="flex items-baseline gap-1">
+                                                <span className="text-2xl font-black text-emerald-900 tracking-tight">{pkg.price}</span>
+                                                <span className="text-xs text-gray-400 font-bold">*</span>
+                                            </div>
+                                        </div>
+
                                         <button
                                             onClick={openBookingModal}
-                                            className="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold hover:bg-emerald-700 transition-colors shadow-lg shadow-emerald-200"
+                                            className="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold hover:bg-emerald-700 transition-colors shadow-lg shadow-emerald-200 active:scale-[0.98]"
                                         >
                                             Book This Package
                                         </button>
