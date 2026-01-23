@@ -23,6 +23,10 @@ const faqs = [
         question: "What happens if I need medical assistance?",
         answer: "Our team is available 24/7. We assist with local medical facilities and have support staff on ground to help with any emergencies.",
     },
+    {
+        question: "Private room available?",
+        answer: "Yes with additional charges",
+    },
 ];
 
 export default function FAQAccordion() {

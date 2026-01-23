@@ -10,7 +10,8 @@ import clsx from "clsx";
 
 const navLinks = [
     { name: "Home", href: "/" },
-    { name: "Ramadan Umrah 2026", href: "/ramadan-umrah-2026", isHighlighted: true },
+    { name: "Ramadan Umrah 2026", href: "/ramadan-umrah-2026" },
+    { name: "Hajj 2026", href: "/hajj-package-2026" },
     { name: "Umrah", href: "/umrah-regular" },
     { name: "Special Offer", href: "/umrah-khidmat-offer" },
     { name: "About Us", href: "/about" },
@@ -68,42 +69,30 @@ export default function Navbar() {
                     <div className="hidden md:flex items-center gap-1">
                         {navLinks.map((link) => {
                             const isActive = pathname === link.href;
-                            const isHighlighted = 'isHighlighted' in link && link.isHighlighted;
                             return (
                                 <Link
                                     key={link.name}
                                     href={link.href}
-                                    className={clsx(
-                                        "relative px-4 py-2 text-sm font-medium transition-colors group",
-                                        isHighlighted && !isActive && "animate-pulse-subtle"
-                                    )}
+                                    className="relative px-4 py-2 text-sm font-medium transition-colors group"
                                 >
 
                                     {/* Animated Pill Indicator for Active */}
                                     {isActive && (
                                         <motion.span
                                             layoutId="navbar-pill"
-                                            className={clsx(
-                                                "absolute inset-0 rounded-full -z-10",
-                                                isHighlighted ? "bg-emerald-200" : "bg-emerald-100"
-                                            )}
+                                            className="absolute inset-0 rounded-full -z-10 bg-emerald-100"
                                             transition={{ type: "spring", stiffness: 350, damping: 30 }}
                                         />
                                     )}
                                     {/* Hover Pill for Non-Active */}
                                     {!isActive && (
-                                        <span className={clsx(
-                                            "absolute inset-0 rounded-full -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200",
-                                            isHighlighted ? "bg-emerald-50" : "bg-gray-100"
-                                        )} />
+                                        <span className="absolute inset-0 rounded-full -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-gray-100" />
                                     )}
                                     <span className={clsx(
                                         "relative z-10",
                                         isActive
                                             ? "text-emerald-700 font-semibold"
-                                            : isHighlighted
-                                                ? "text-emerald-600 font-semibold group-hover:text-emerald-700"
-                                                : "text-gray-700 group-hover:text-emerald-600"
+                                            : "text-gray-700 group-hover:text-emerald-600"
                                     )}>
                                         {link.name}
                                     </span>

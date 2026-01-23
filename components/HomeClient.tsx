@@ -407,12 +407,12 @@ export default function HomeClient() {
               </div>
 
               <div className="shrink-0 space-y-3 w-full md:w-auto">
-                <button
-                  onClick={openBookingModal}
-                  className="w-full md:w-auto bg-white text-emerald-950 px-10 py-4 rounded-2xl font-black hover:bg-emerald-50 transition-all shadow-xl shadow-white/10 active:scale-[0.98] text-lg"
+                <Link
+                  href="/hajj-package-2026"
+                  className="w-full md:w-auto bg-white text-emerald-950 px-10 py-4 rounded-2xl font-black hover:bg-emerald-50 transition-all shadow-xl shadow-white/10 active:scale-[0.98] text-lg text-center"
                 >
-                  Enquire for Haj
-                </button>
+                  View Haj Details
+                </Link>
                 <p className="text-[10px] text-emerald-300/50 text-center md:text-right">
                   *Advance registration highly recommended
                 </p>

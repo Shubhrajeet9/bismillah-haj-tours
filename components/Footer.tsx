@@ -70,11 +70,17 @@ export default function Footer() {
 
                         <div className="flex space-x-3 pt-2">
                             {[
-                                { Icon: FaFacebook, href: "#" },
-                                { Icon: FaInstagram, href: "#" },
+                                { Icon: FaFacebook, href: "https://www.facebook.com/people/Bismillah-Haj-Umrah-Tour-pvt-ltd/61580424915586/" },
+                                { Icon: FaInstagram, href: "https://www.instagram.com/bismillah_tours_and_travels/" },
                                 { Icon: FaWhatsapp, href: "https://wa.me/919579411765" }
                             ].map(({ Icon, href }, i) => (
-                                <a key={i} href={href} className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/80 border border-stone-300 flex items-center justify-center text-emerald-900 hover:bg-emerald-900 hover:text-white hover:scale-110 transition-all duration-300 shadow-sm backdrop-blur-sm">
+                                <a
+                                    key={i}
+                                    href={href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/80 border border-stone-300 flex items-center justify-center text-emerald-900 hover:bg-emerald-900 hover:text-white hover:scale-110 transition-all duration-300 shadow-sm backdrop-blur-sm"
+                                >
                                     <Icon size={14} className="sm:w-4 sm:h-4" />
                                 </a>
                             ))}
@@ -87,7 +93,8 @@ export default function Footer() {
                         <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
                             {[
                                 { label: "Our Story", href: "/about" },
-                                { label: "Packages", href: "/ramadan-umrah-2026" },
+                                { label: "Hajj 2026", href: "/hajj-package-2026" },
+                                { label: "Ramadan 2026", href: "/ramadan-umrah-2026" },
                                 { label: "Gallery", href: "/#gallery" }
                             ].map((link, i) => (
                                 <li key={i}>
